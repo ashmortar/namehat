@@ -196,6 +196,17 @@ function App() {
       <footer className="mt-8 border-t">
         <div className="text-muted-foreground mx-auto max-w-2xl px-4 py-4 text-center text-sm">
           <p>All data stored locally in your browser</p>
+          <p className="mt-1">
+            Built by{' '}
+            <a
+              href="https://github.com/ashmortar/namehat"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              ashmortar
+            </a>
+          </p>
         </div>
       </footer>
     </div>
