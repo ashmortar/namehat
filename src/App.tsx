@@ -1,3 +1,4 @@
+import { usePostHog } from 'posthog-js/react'
 import { Gift, Sun, Moon } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from './components/ui/tabs'
 import { Card, CardContent, CardHeader, CardTitle } from './components/ui/card'
@@ -18,8 +19,15 @@ import { DEFAULT_APP_DATA } from './types'
 import { useLocalStorage } from './hooks/useLocalStorage'
 
 function App() {
+  const posthog = usePostHog()
   const [settings, setSettings] = useLocalStorage('namehat-settings', DEFAULT_APP_DATA.settings)
-  const { theme, toggleTheme } = useTheme()
+  const { theme, toggleTheme: baseToggleTheme } = useTheme()
+
+  const toggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark'
+    posthog.capture('theme_toggled', { theme: newTheme })
+    baseToggleTheme()
+  }
 
   const participants = useParticipants()
   const exclusions = useExclusions()
@@ -34,20 +42,31 @@ function App() {
 
   const reveal = useReveal(draw.result)
 
+  const handleDraw = () => {
+    draw.execute()
+    posthog.capture('drawing_executed', {
+      participant_count: participants.list.length,
+      exclusion_count: exclusions.list.length,
+    })
+  }
+
   const handleSaveDrawing = (name: string) => {
     if (draw.result) {
       drawings.add(name, draw.result)
+      posthog.capture('drawing_saved', { participant_count: Object.keys(draw.result).length })
       draw.reset()
       reveal.reset()
     }
   }
 
   const handleDiscardDrawing = () => {
+    posthog.capture('drawing_discarded')
     draw.reset()
     reveal.reset()
   }
 
   const handleClearAll = () => {
+    posthog.capture('data_cleared')
     participants.clear()
     exclusions.clear()
     drawings.clear()
@@ -99,7 +118,7 @@ function App() {
             <Card>
               <CardContent>
                 <DrawButton
-                  onDraw={draw.execute}
+                  onDraw={handleDraw}
                   disabled={participants.list.length < 2}
                   error={draw.error}
                 />
