@@ -25,7 +25,7 @@ function App() {
 
   const toggleTheme = () => {
     const newTheme = theme === 'dark' ? 'light' : 'dark'
-    posthog.capture('theme_toggled', { theme: newTheme })
+    posthog?.capture('theme_toggled', { theme: newTheme })
     baseToggleTheme()
   }
 
@@ -44,7 +44,7 @@ function App() {
 
   const handleDraw = () => {
     draw.execute()
-    posthog.capture('drawing_executed', {
+    posthog?.capture('drawing_executed', {
       participant_count: participants.list.length,
       exclusion_count: exclusions.list.length,
     })
@@ -53,20 +53,20 @@ function App() {
   const handleSaveDrawing = (name: string) => {
     if (draw.result) {
       drawings.add(name, draw.result)
-      posthog.capture('drawing_saved', { participant_count: Object.keys(draw.result).length })
+      posthog?.capture('drawing_saved', { participant_count: Object.keys(draw.result).length })
       draw.reset()
       reveal.reset()
     }
   }
 
   const handleDiscardDrawing = () => {
-    posthog.capture('drawing_discarded')
+    posthog?.capture('drawing_discarded')
     draw.reset()
     reveal.reset()
   }
 
   const handleClearAll = () => {
-    posthog.capture('data_cleared')
+    posthog?.capture('data_cleared')
     participants.clear()
     exclusions.clear()
     drawings.clear()
