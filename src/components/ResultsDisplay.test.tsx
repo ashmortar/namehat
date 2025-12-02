@@ -103,9 +103,7 @@ describe('ResultsDisplay', () => {
     })
 
     it('shows recipient when revealed', () => {
-      render(
-        <ResultsDisplay {...defaultProps} reveal={createRevealProps({ isRevealed: true })} />
-      )
+      render(<ResultsDisplay {...defaultProps} reveal={createRevealProps({ isRevealed: true })} />)
 
       expect(screen.getByText('Bob')).toBeInTheDocument()
       expect(screen.getAllByText(/you're giving to/i).length).toBeGreaterThan(0)
@@ -115,8 +113,8 @@ describe('ResultsDisplay', () => {
       render(<ResultsDisplay {...defaultProps} reveal={createRevealProps({ isFirst: true })} />)
 
       const buttons = screen.getAllByRole('button')
-      const prevButton = buttons.find(
-        (btn) => btn.querySelector('svg')?.classList.contains('lucide-chevron-left')
+      const prevButton = buttons.find((btn) =>
+        btn.querySelector('svg')?.classList.contains('lucide-chevron-left')
       )
       expect(prevButton).toBeDisabled()
     })
@@ -130,8 +128,8 @@ describe('ResultsDisplay', () => {
       )
 
       const buttons = screen.getAllByRole('button')
-      const nextButton = buttons.find(
-        (btn) => btn.querySelector('svg')?.classList.contains('lucide-chevron-right')
+      const nextButton = buttons.find((btn) =>
+        btn.querySelector('svg')?.classList.contains('lucide-chevron-right')
       )
       expect(nextButton).toBeDisabled()
     })

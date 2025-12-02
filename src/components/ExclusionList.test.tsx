@@ -55,9 +55,7 @@ describe('ExclusionList', () => {
       render(<ExclusionList {...withParticipants} />)
 
       expect(screen.getByText('No exclusions set')).toBeInTheDocument()
-      expect(
-        screen.getByText('Anyone can draw anyone (except themselves)')
-      ).toBeInTheDocument()
+      expect(screen.getByText('Anyone can draw anyone (except themselves)')).toBeInTheDocument()
     })
 
     it('add button is disabled when no selections made', () => {
@@ -121,7 +119,9 @@ describe('ExclusionList', () => {
         />
       )
 
-      await user.click(screen.getByRole('button', { name: /remove exclusion between alice and bob/i }))
+      await user.click(
+        screen.getByRole('button', { name: /remove exclusion between alice and bob/i })
+      )
 
       expect(mockRemove).toHaveBeenCalledWith(['Alice', 'Bob'])
     })
